@@ -4,10 +4,10 @@ let numeroSecreto = gerarNumeroAleatorio();
 let tentativas = 1;
 
 exibirTextoNaTela('h1', 'Jogo do número secreto');
-exibirTextoNaTela('p', 'Escolha um número de 1 a 10');
+exibirTextoNaTela('p', 'Escolha um número de 1 a 25');
 
 let paragrafo = document.querySelector('p');
-paragrafo.innerHTML = 'Escolha um numero de 1 a 10';
+paragrafo.innerHTML = 'Escolha um numero de 1 a 25';
 
 function exibirTextoNaTela(tag, texto) {
     let campo = document.querySelector(tag);
@@ -16,7 +16,7 @@ function exibirTextoNaTela(tag, texto) {
 
 function exibirMensagemInicial() {
     exibirTextoNaTela('h1', 'Jogo do Número Secreto 2');
-    exibirTextoNaTela('p', 'Escolha um número de 1 a 10');
+    exibirTextoNaTela('p', 'Escolha um número de 1 a 25');
 }
 exibirMensagemInicial();
 
