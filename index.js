@@ -1,4 +1,3 @@
-import responsive
 let listaDosNumerosSorteados = [];
 let numeroLimite = 25;
 let numeroSecreto = gerarNumeroAleatorio();
@@ -8,14 +7,15 @@ exibirTextoNaTela('h1', 'Jogo do número secreto');
 exibirTextoNaTela('p', 'Escolha um número de 1 a 25');
 
 let paragrafo = document.querySelector('p');
-paragrafo.innerHTML = 'Escolha um numero de 1 a 25!';
+paragrafo.innerHTML = 'Escolha um numero de 1 a 25';
 
 function exibirTextoNaTela(tag, texto) {
     let campo = document.querySelector(tag);
     campo.innerHTML = texto;
-    responsiveVoice.speak(texto, 'Brazilian Portuguese Female', {rate:1.2});
+    responsiveVoice.speak(texto, 'Brazilian Portuguese Female', {rate: 1.2});
 }
-function exibirMensagemInicial (){
+
+function exibirMensagemInicial() {
     exibirTextoNaTela('h1', 'Jogo do Número Secreto 2');
     exibirTextoNaTela('p', 'Escolha um número de 1 a 25');
 }
@@ -42,25 +42,27 @@ function verificarchute() {
 
 function gerarNumeroAleatorio() {
     let numeroEscolhido = parseInt(Math.random() * numeroLimite + 1);
-    let quantidadeDeElementosNaLista = listaDosNumerosSorteados.length
-    if (quantidadeDeElementosNaLista == 3){
-        listaDosNumerosSorteados = []
+    let quantidadeDeElementosNaLista = listaDosNumerosSorteados.length;
+
+    if (quantidadeDeElementosNaLista == 3) {
+        listaDosNumerosSorteados = [];
     }
 
-
-    if (listaDosNumerosSorteados.includes(numeroEscolhido)){
-    }else{
+    if (listaDosNumerosSorteados.includes(numeroEscolhido)) {
+        return gerarNumeroAleatorio(); 
+    } else {
         listaDosNumerosSorteados.push(numeroEscolhido);
         return numeroEscolhido;
     }
 }
 
-function limparCampo (){
-    chute = document.querySelector('input');
+function limparCampo() {
+    let chute = document.querySelector('input');
     chute.value = '';
 }
-function reiniciarJogo (){
-    numeroSecreto = gerarNumeroAleatorio;
+
+function reiniciarJogo() {
+    numeroSecreto = gerarNumeroAleatorio();
     limparCampo();
     tentativas = 1;
     exibirMensagemInicial();
